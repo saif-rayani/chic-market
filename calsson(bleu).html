@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Commande Produit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+  color: white;
+  padding: 20px;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+  background: rgba(255,255,255,0.05);
+  padding: 25px;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+  outline: none;
+}
+
+input::placeholder {
+  color: #888;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 25px;
+  background: #00ffd5;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  background: #00c2a8;
+  transform: scale(1.03);
+}
+
+.note {
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.8;
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Commande Produit</h1>
+
+  <input type="text" id="fname" placeholder="Nom">
+  <input type="text" id="lname" placeholder="Prénom">
+  <input type="tel" id="phone" placeholder="Téléphone">
+  <input type="text" id="address" placeholder="Adresse">
+  <input type="text" id="size" placeholder="Taille (36---48)">
+
+  <button onclick="sendWhatsApp()">Envoyer sur WhatsApp</button>
+  <div class="note">Après الضغط، WhatsApp يفتح بالطلب جاهز</div>
+</div>
+
+<script>
+/* 🔹 بدّل المعلومات هاذم لكل منتج */
+const whatsappNumber = "21654210814"; // رقمك
+const productName = "calsson";
+const productImage = "https://tonsite.com/tsawr_srewl/calson_azrg.png";
+
+function sendWhatsApp() {
+  const fname = document.getElementById("fname").value.trim();
+  const lname = document.getElementById("lname").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const address = document.getElementById("address").value.trim();
+  const size = document.getElementById("size").value.trim();
+
+  if (!fname || !lname || !phone || !address || !size) {
+    alert("عمر جميع الخانات من فضلك");
+    return;
+  }
+
+  const message =
+`🛍️ Nouvelle Commande
+
+👗 Produit: ${productName}
+
+Nom: ${fname}
+Prénom: ${lname}
+Téléphone: ${phone}
+Adresse: ${address}
+Taille: ${size}
+
+📸 Image du modèle:
+${productImage}`;
+
+  const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
